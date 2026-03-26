@@ -6,10 +6,10 @@ const { useState, useEffect, useRef, useCallback } = React;
  * Built by Atharva
  *
  * v3.1: Cleaner UI, better readability, improved information hierarchy
- * Same v3 backend (PuLP MIP, Serper intel, Open-Meteo, EWMA predictions)
+ * Uses the existing shared backend deployment (PuLP MIP, Serper intel, Open-Meteo, EWMA predictions)
  */
 
-const API_BASE = window.SUPPLY_CHAIN_API_BASE || "https://supply-chain-api-knkv.onrender.com";
+const API_BASE = "https://supply-chain-api-knkv.onrender.com";
 
 // ─── DATA ───────────────────────────────────────
 const WH = [
