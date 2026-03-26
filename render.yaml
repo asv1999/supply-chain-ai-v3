@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: supply-chain-v3-1
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    plan: free
+    envVars:
+      - key: HUGGINGFACE_API_KEY
+        sync: false          # set manually in Render dashboard
+      - key: SERPER_API_KEY
+        sync: false          # optional — primary live news provider
+      - key: GNEWS_API_KEY
+        sync: false          # optional — fallback live news provider
+      - key: NEWSAPI_API_KEY
+        sync: false          # optional — fallback live news provider
+      - key: INTEL_PROVIDER
+        value: auto          # auto | serper | gnews | newsapi | rss | static
